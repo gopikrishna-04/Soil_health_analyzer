@@ -15,6 +15,7 @@ A Streamlit web application for evaluating soil quality from key soil parameters
 - [Project Overview](#project-overview)
 - [Features](#features)
 - [Technology Stack](#technology-stack)
+- [Architecture](#architecture)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Running the Application](#running-the-application)
@@ -58,6 +59,26 @@ A Streamlit web application for evaluating soil quality from key soil parameters
 | **Machine Learning** | scikit-learn (`scikit-learn`), Joblib (`joblib`) |
 | **Visualization** | Matplotlib (`matplotlib`) |
 | **Language** | Python `3.11.9` (tested) |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    UI["Streamlit Sidebar Inputs (pH, OM, N, P, K, Moisture, Bulk Density)"] --> DF["Pandas DataFrame (7 Features)"]
+    MODEL["soil_health_model.pkl (RandomForestClassifier - 13 Features)"] --> LOAD["joblib.load on App Startup"]
+    DF --> BTN["Analyze Soil Health Button"]
+    LOAD --> BTN
+    BTN --> SCALE["StandardScaler().fit_transform(df_soil)"]
+    SCALE --> PRED{"model.predict(scaled_data)"}
+    PRED -->|"7 vs 13 Feature Mismatch (ValueError)"| DEMO["Demo Heuristic Formula Fallback"]
+    PRED -->|"If Compatible Model"| SCORE["Health Score & Status Tier"]
+    DEMO --> OUT["Estimated Health Score (0-100)"]
+    SCORE --> OUT
+    DF --> CHART["Matplotlib N-P-K Bar Chart"]
+    DF --> CSV["Downloadable soil_test_template.csv"]
+```
 
 ---
 
