@@ -18,6 +18,7 @@ A Streamlit web application for evaluating soil quality from key soil parameters
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Running the Application](#running-the-application)
+- [Screenshots](#screenshots)
 - [Current Behavior & Known Limitations](#current-behavior--known-limitations)
 - [Datasets & Model Artifacts](#datasets--model-artifacts)
 - [Author](#author)
@@ -71,6 +72,7 @@ Soil_health_analyzer/
 ├── soil_scaler.pkl              # Additional StandardScaler artifact (13 features)
 ├── combined_soil_dataset.csv    # Combined soil dataset (13 columns)
 ├── soildataset.csv              # Soil nutrient dataset (7 columns)
+├── screenshots/                 # Application screenshots
 ├── requirements.txt             # Python package dependencies
 ├── .gitignore                   # Git exclusion rules
 └── README.md                    # Project documentation
@@ -118,6 +120,28 @@ streamlit run soil_health_app.py
 ```
 
 The app will open in your default browser (typically at `http://localhost:8501`).
+
+---
+
+## Screenshots
+
+### 1. Main Dashboard & Soil Parameter Controls
+![Main Dashboard](screenshots/01_home_dashboard.jpg)
+
+### 2. Soil Health Analysis & Primary Nutrient Chart
+![Soil Health Analysis and Chart](screenshots/02_analysis_and_chart.jpg)
+
+### 3. Soil Health Information & Sample Data Download
+![Soil Health Information and Download](screenshots/03_soil_info_and_download.jpg)
+
+### 4. Downloaded Soil Test CSV Template
+![Downloaded CSV Template](screenshots/04_csv_template.jpg)
+
+### 5. Updated Parameters & High Score Evaluation
+![Updated Parameters High Score](screenshots/05_high_score_analysis.jpg)
+
+### 6. USDA NRCS Soil Health Reference Link
+![USDA NRCS Soil Health Resource](screenshots/06_usda_soil_health_resource.jpg)
 
 ---
 
